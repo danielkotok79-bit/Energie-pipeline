@@ -1,0 +1,5 @@
+.venv/
+data/
+dbt_energy/target/
+dbt_energy/logs/
+dbt_energy/dbt_packages/
