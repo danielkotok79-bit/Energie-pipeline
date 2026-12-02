@@ -20,4 +20,5 @@ loaded_at TIMESTAMPTZ
 );
 """
 
-
+def get (endpoint, **params):
+    
