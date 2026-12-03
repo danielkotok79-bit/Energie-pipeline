@@ -1,9 +1,9 @@
-# Holt Stromerzeugung und Strompreise von der Energy-Charts-API
-# und speichert sie unverändert in der DuckDB-Datenbank.
+# Retrieves power generation and electricity prices from the Energy Charts API
+# and stores them unchanged in the DuckDB database
 
 import requests, duckdb, sys, time, datetime as dt
 
-# Konstanten
+#constants
 API = "https://api.energy-charts.info/v2"
 DB = "data/energy.duckdb"
 
@@ -21,4 +21,26 @@ loaded_at TIMESTAMPTZ
 """
 
 def get (endpoint, **params):
-    
+    # Full URL
+    url = f"{API}/{endpoint}"
+
+    for attempt in range (5):
+        try:
+            http_answer = requests.get(url, params = params, timeout = 60)
+
+        except (requests.Timeout, requests.ConnectionError) as error:
+            print(f"Attempt {attempt+1}: {error}")
+            time.sleep(10)
+            continue
+
+    # Too much requests? (429)
+        if http_answer.status_code == 429:
+           waiting = int (http_answer.headers.get('Retry-After', 60)) #The Energy-Charts-Docu sets the limit at 30
+           time.sleep(waiting)
+           continue
+
+    # Another error? (404, 500) then stop here
+    http_answer.raise_for_status()
+
+    return http_answer.json()
+raise RuntimeError(f"{endpoint}: gave up after 5 attempts")
