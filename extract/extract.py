@@ -28,6 +28,7 @@ def get (endpoint, **params):
         try:
             http_answer = requests.get(url, params = params, timeout = 60)
 
+        #Timeout and no connection errors? Repeating the process could help resolve these errors.
         except (requests.Timeout, requests.ConnectionError) as error:
             print(f"Attempt {attempt+1}: {error}")
             time.sleep(10)
@@ -41,6 +42,6 @@ def get (endpoint, **params):
 
     # Another error? (404, 500) then stop here
     http_answer.raise_for_status()
-
     return http_answer.json()
+
 raise RuntimeError(f"{endpoint}: gave up after 5 attempts")
