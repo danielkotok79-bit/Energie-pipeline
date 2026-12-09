@@ -1,0 +1,14 @@
+# models/marts/schema.yml
+version: 2
+models:
+  - name: fct_energy_hourly
+    description: Hourly generation by source and day-ahead price, bidding zone DE-LU
+    columns:
+      - name: hour_utc
+        data_tests: [unique, not_null]   # 1. jede Stunde genau einmal, nie leer
+      - name: load
+        data_tests: [not_null]           # 2. Verbrauch muss immer da sein
+      - name: solar
+        data_tests:
+          - dbt_utils.accepted_range:    # 3. Solar nie negativ
+              min_value: 0

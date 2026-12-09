@@ -1,0 +1,7 @@
+dbt_energy:                        # 1. Name des Profils (= profile in dbt_project.yml)
+  target: dev                      # 2. Welche Umgebung standardmäßig benutzt wird
+  outputs:
+    dev:                           # 3. Die Umgebung "dev"
+      type: duckdb                 # 4. Welcher Adapter (dbt-duckdb)
+      path: ../data/energy.duckdb  # 5. Datei, aus Sicht des Ordners dbt_energy/
+      threads: 4                   # 6. Bis zu 4 Modelle gleichzeitig bauen

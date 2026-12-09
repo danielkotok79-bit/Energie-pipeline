@@ -1,0 +1,16 @@
+name: pipeline                         # 1. Name, der auf GitHub angezeigt wird
+on:
+  schedule:
+    - cron: '17 6 * * *'               # 2. täglich um 06:17 UTC
+  workflow_dispatch:                   # 3. zusätzlich per Knopf starten
+jobs:
+  run:
+    runs-on: ubuntu-latest             # 4. frischer Linux-Rechner von GitHub
+    steps:
+      - uses: actions/checkout@v5      # 5. Code herunterladen
+      - uses: actions/setup-python@v6  # 6. Python installieren
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt                      # 7. Pakete
+      - run: mkdir -p data && python extract/extract.py 7         # 8. Laden
+      - run: cd dbt_energy && dbt deps && dbt build --profiles-dir .  # 9. Bauen + Testen

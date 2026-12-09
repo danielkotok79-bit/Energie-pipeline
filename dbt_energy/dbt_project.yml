@@ -1,0 +1,14 @@
+name: dbt_energy                 # 1. Name des Projekts (nur Kleinbuchstaben und _)
+version: '1.0.0'
+config-version: 2
+profile: dbt_energy              # 2. muss genau so heißen wie die erste Zeile in profiles.yml
+
+model-paths: ["models"]          # 3. hier sucht dbt die Modelle
+test-paths: ["tests"]            # 4. hier sucht dbt die eigenen Tests
+
+models:
+  dbt_energy:
+    staging:
+      +materialized: view        # 5. Staging nur als View, kostet keinen Platz
+    marts:
+      +materialized: table       # 6. Marts als Tabelle (fct_energy_hourly sagt selbst: incremental)
